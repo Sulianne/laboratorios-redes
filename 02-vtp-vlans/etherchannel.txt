@@ -1,0 +1,29 @@
+! ===== EtherChannel (LACP) =====
+! Aplicar nos switches que ligam os pares, ajustando as VLANs permitidas
+! (10,20 ou 30,40 conforme o lado)
+
+interface range fa 0/21 - 22
+ switchport mode trunk
+ speed 100
+ duplex full
+ channel-group 1 mode active
+ no shutdown
+exit
+
+interface range fa 0/23 - 24
+ switchport mode trunk
+ speed 100
+ duplex full
+ channel-group 2 mode active
+ no shutdown
+exit
+
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+exit
+
+interface port-channel 2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+exit
