@@ -3,12 +3,6 @@ conf t
 hostname su2
 vtp mode client
 vtp domain Netlan
-vlan 10
- name Vlan-10
-exit
-vlan 20
- name Vlan-20
-exit
 interface range fa 0/1 - 10
  switchport mode access
  switchport access vlan 10
