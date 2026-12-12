@@ -1,0 +1,23 @@
+enable
+conf t
+hostname su1
+vtp mode server
+vtp domain Netlan
+vlan 10
+ name Vlan-10
+exit
+vlan 20
+ name Vlan-20
+exit
+interface range fa 0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+exit
+interface range fa 0/11 - 20
+ switchport mode access
+ switchport access vlan 20
+exit
+interface gigabitEthernet 0/1
+ switchport mode trunk
+end
+wr
