@@ -1,0 +1,27 @@
+enable
+conf t
+hostname su7
+vtp mode server
+vtp domain Netlan
+vlan 50
+ name Vlan-50
+exit
+vlan 60
+ name Vlan-60
+exit
+interface range fa 0/1 - 10
+ switchport mode access
+ switchport access vlan 50
+exit
+interface range fa 0/11 - 20
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+exit
+interface fa 0/24
+ no shutdown
+ switchport mode trunk
+end
+wr
