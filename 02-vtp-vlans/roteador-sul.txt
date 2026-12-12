@@ -1,0 +1,68 @@
+! ===== Roteador SUL =====
+enable
+conf t
+hostname sul
+
+! --- Interfaces físicas ---
+interface fa 0/0
+ no shutdown
+exit
+interface fa 0/1
+ no shutdown
+exit
+interface s 0/0
+ ip address 172.20.0.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+
+! --- Subinterfaces (router-on-a-stick) ---
+interface fa 0/0.10
+ encapsulation dot1q 10
+ ip address 192.168.10.254 255.255.255.0
+exit
+interface fa 0/0.20
+ encapsulation dot1q 20
+ ip address 192.168.20.254 255.255.255.0
+exit
+interface fa 0/1.30
+ encapsulation dot1q 30
+ ip address 192.168.30.254 255.255.255.0
+exit
+interface fa 0/1.40
+ encapsulation dot1q 40
+ ip address 192.168.40.254 255.255.255.0
+exit
+
+! --- DHCP: exclui só os endereços fixos (DNS .1 e gateway .254) ---
+ip dhcp excluded-address 192.168.10.1
+ip dhcp excluded-address 192.168.10.254
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.20.254
+ip dhcp excluded-address 192.168.30.1
+ip dhcp excluded-address 192.168.30.254
+ip dhcp excluded-address 192.168.40.1
+ip dhcp excluded-address 192.168.40.254
+
+ip dhcp pool vlan10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.254
+ dns-server 192.168.10.1
+exit
+ip dhcp pool vlan20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.254
+ dns-server 192.168.20.1
+exit
+ip dhcp pool vlan30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.254
+ dns-server 192.168.30.1
+exit
+ip dhcp pool vlan40
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.254
+ dns-server 192.168.40.1
+exit
+end
+wr
