@@ -1,0 +1,17 @@
+enable
+conf t
+hostname su8
+vtp mode client
+vtp domain Netlan
+interface range fa 0/1 - 10
+ switchport mode access
+ switchport access vlan 50
+exit
+interface range fa 0/11 - 20
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+end
+wr
