@@ -1,0 +1,27 @@
+enable
+conf t
+hostname su9
+vtp mode server
+vtp domain Netlan
+vlan 70
+ name Vlan-70
+exit
+vlan 80
+ name Vlan-80
+exit
+interface range fa 0/1 - 10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa 0/11 - 20
+ switchport mode access
+ switchport access vlan 80
+exit
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+exit
+interface fa 0/24
+ no shutdown
+ switchport mode trunk
+end
+wr
