@@ -1,0 +1,22 @@
+! ===== NAT com overload =====
+! Ajuste a ACL para as redes internas do seu laboratório
+
+interface fa 0/0.10
+ ip nat inside
+interface fa 0/0.20
+ ip nat inside
+interface fa 0/1.30
+ ip nat inside
+interface fa 0/1.40
+ ip nat inside
+interface s 0/0
+ ip nat outside
+exit
+
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+access-list 1 permit 192.168.30.0 0.0.0.255
+access-list 1 permit 192.168.40.0 0.0.0.255
+
+ip nat inside source list 1 interface serial 0/0 overload
+ip route 0.0.0.0 0.0.0.0 serial 0/0
