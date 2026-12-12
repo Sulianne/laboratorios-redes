@@ -8,6 +8,7 @@ Configurações e laboratórios de redes feitos em Cisco Packet Tracer durante m
 |-------|----------|
 | [01-vlan-intervlan-dhcp](./01-vlan-intervlan-dhcp) | Switch Layer 3 com VLANs, roteamento inter-VLAN, DHCP e rota estática |
 | [02-vtp-vlans](./02-vtp-vlans) | VTP, EtherChannel, OSPF e NAT com vários switches e roteadores |
+| [03-rotas-estaticas-vlsm](./03-rotas-estaticas-vlsm) | Rotas estáticas entre 4 roteadores com VLSM |
 
 ## Tecnologias
 
