@@ -1,1 +1,27 @@
-
+enable
+conf t
+hostname su2
+vtp mode client
+vtp domain Netlan
+vlan 10
+ name Vlan-10
+exit
+vlan 20
+ name Vlan-20
+exit
+interface range fa 0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+exit
+interface range fa 0/11 - 20
+ switchport mode access
+ switchport access vlan 20
+exit
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+exit
+interface fa 0/24
+ no shutdown
+ switchport mode trunk
+end
+wr
