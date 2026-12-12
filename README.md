@@ -26,3 +26,33 @@ Configuração de um switch Layer 3 Cisco (SU1) no Packet Tracer.
 
 ## Ferramentas
 Cisco Packet Tracer
+
+# 02 - VTP, EtherChannel, OSPF e NAT
+
+Laboratório no Cisco Packet Tracer com roteadores, vários switches, VLANs distribuídas por VTP, roteamento OSPF e NAT.
+
+## O que foi configurado
+- VTP (domínio `Netlan`): um switch servidor e um cliente em cada par
+- VLANs 10 a 80, com portas de acesso (Fa0/1-10 em uma VLAN, Fa0/11-20 em outra)
+- Roteamento inter-VLAN com subinterfaces (router-on-a-stick) e DHCP no roteador
+- EtherChannel (LACP) entre switches
+- OSPF (processo 64, área 0) entre os roteadores
+- NAT com overload e rota padrão
+
+## Pares de switches
+| Servidor | Cliente | VLANs |
+|----------|---------|-------|
+| su1 | su2 | 10 e 20 |
+| su3 | su4 | 30 e 40 |
+| su7 | su8 | 50 e 60 |
+| su9 | su10 | 70 e 80 |
+
+## Arquivos
+- `roteador-sul.txt`: subinterfaces, DHCP e serial
+- `switches/`: um arquivo por switch
+- `etherchannel.txt`: agregação de links
+- `ospf.txt`: roteamento dinâmico
+- `nat.txt`: NAT e rota padrão
+
+## Ferramentas
+Cisco Packet Tracer
